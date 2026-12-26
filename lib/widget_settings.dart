@@ -90,22 +90,42 @@ class _WidgetSettingsPageState extends State<WidgetSettingsPage> {
         ),
       );
 
-  Widget _imgBox(String path, VoidCallback onTap) {
+  Widget _imgBox(String path, VoidCallback onTap, VoidCallback onClear) {
     final has = path.isNotEmpty && File(path).existsSync();
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        height: 130,
-        width: double.infinity,
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(16),
-          color: C.bg,
-          border: Border.all(color: C.ink, width: kBorder),
-          image: has ? DecorationImage(image: FileImage(File(path)), fit: BoxFit.cover) : null,
+    return Stack(children: [
+      GestureDetector(
+        onTap: onTap,
+        child: Container(
+          height: 130,
+          width: double.infinity,
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(16),
+            color: C.bg,
+            border: Border.all(color: C.ink, width: kBorder),
+            image: has ? DecorationImage(image: FileImage(File(path)), fit: BoxFit.cover) : null,
+          ),
+          child: has ? null : const Center(child: Icon(Icons.add_photo_alternate_rounded, size: 36)),
         ),
-        child: has ? null : const Center(child: Icon(Icons.add_photo_alternate_rounded, size: 36)),
       ),
-    );
+      if (has)
+        Positioned(
+          top: 6,
+          right: 6,
+          child: GestureDetector(
+            onTap: onClear,
+            child: Container(
+              width: 30,
+              height: 30,
+              decoration: BoxDecoration(
+                color: Colors.white,
+                shape: BoxShape.circle,
+                border: Border.all(color: C.ink, width: 2),
+              ),
+              child: const Icon(Icons.close_rounded, size: 18),
+            ),
+          ),
+        ),
+    ]);
   }
 
   @override
@@ -216,7 +236,7 @@ class _WidgetSettingsPageState extends State<WidgetSettingsPage> {
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     const Text('✅ PAS AMAN', style: TextStyle(fontWeight: FontWeight.w700)),
                     const SizedBox(height: 8),
-                    _imgBox(c.imgSafe, () => _pick(true)),
+                    _imgBox(c.imgSafe, () => _pick(true), () => setState(() => c.imgSafe = '')),
                     const SizedBox(height: 8),
                     TextField(
                         controller: safeC,
@@ -229,7 +249,7 @@ class _WidgetSettingsPageState extends State<WidgetSettingsPage> {
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     const Text('🚨 PAS BOROS', style: TextStyle(fontWeight: FontWeight.w700)),
                     const SizedBox(height: 8),
-                    _imgBox(c.imgOver, () => _pick(false)),
+                    _imgBox(c.imgOver, () => _pick(false), () => setState(() => c.imgOver = '')),
                     const SizedBox(height: 8),
                     TextField(
                         controller: overC,
@@ -242,7 +262,7 @@ class _WidgetSettingsPageState extends State<WidgetSettingsPage> {
               const SizedBox(height: 8),
               const Text('Gambar latar (opsional)', style: TextStyle(fontWeight: FontWeight.w700)),
               const SizedBox(height: 8),
-              _imgBox(c.imgSafe, () => _pick(true)),
+              _imgBox(c.imgSafe, () => _pick(true), () => setState(() => c.imgSafe = '')),
             ],
           ]),
         ),
