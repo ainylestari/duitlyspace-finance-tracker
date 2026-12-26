@@ -1,4 +1,4 @@
-# DuitlySpace
+# DuitlySpace💸
 
 Aplikasi pencatat keuangan pribadi untuk Android dengan widget layar utama yang bisa dikustomisasi. Semua data tersimpan lokal di perangkat, tanpa akun dan tanpa internet.
 
